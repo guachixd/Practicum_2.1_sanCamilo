@@ -1,11 +1,20 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-type="service">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Conoce el origen, la misión y la labor del Hogar San Camilo de Lellis en Loja.">
+    <meta name="theme-color" content="#fbf8f1">
+    <meta name="page-type" content="service">
+    <meta name="site-kind" content="other">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_EC">
+    <meta property="og:title" content="Fundación Hogar San Camilo de Lellis | Loja, Ecuador">
+    <meta property="og:description" content="Conoce el origen, la misión y la labor del Hogar, y cómo puedes ayudar.">
+    <link rel="icon" href="imagenes/logo.jpg">
     <title>Fundación Hogar San Camilo de Lellis | Loja, Ecuador</title>
     <link rel="stylesheet" href="estilos.css">
+    <script src="movimiento.js" defer></script>
   </head>
   <body>
     <a class="salto" href="#contenido">Saltar al contenido</a>
@@ -13,38 +22,50 @@
       <div class="contenedor cabecera__interior">
         <a class="marca" href="#inicio">
           <img src="imagenes/logo.jpg" alt="" width="48" height="48">
-          <span>Fundación Hogar <small>San Camilo de Lellis</small></span>
+          <span><small>Fundación Hogar</small> San Camilo de Lellis</span>
         </a>
-        <nav class="navegacion" aria-label="Navegación principal">
+        <button class="menu" type="button" aria-expanded="false" aria-label="Menú principal" aria-controls="navegacion">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8H22M2 16H22"/></svg>
+        </button>
+        <nav class="navegacion" id="navegacion" aria-label="Navegación principal">
           <a href="#mision">Quiénes somos</a>
           <a href="#historia">Historia e hitos</a>
           <a href="#labor">Nuestra labor</a>
           <a href="#impacto">Impacto</a>
           <a href="#participa">Cómo ayudar</a>
           <a href="#contacto">Contacto</a>
-          <a class="boton" href="#donar">Donar ahora</a>
         </nav>
+        <a class="boton donar-cabecera" href="#donar">
+          <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21S2 15 2 8.3C2 2.8 9 1 12 6c3-5 10-3.2 10 2.3C22 15 12 21 12 21Z"/></svg>
+          <span>Donar<span class="donar-cabecera__ahora"> ahora</span></span>
+        </a>
       </div>
     </header>
 
     <main id="contenido" tabindex="-1">
-      <section id="inicio" class="portada" tabindex="-1">
+      <section id="inicio" class="portada contenedor" tabindex="-1" data-enter>
         <div class="portada__contenido">
-          <h1>Transformamos vidas con <em>amor</em>, <em>dignidad</em> y <strong>esperanza</strong></h1>
+          <h1><span>Transformamos</span> <span>vidas con amor,</span> <span>dignidad y</span> <em>esperanza</em></h1>
           <p class="portada__resumen">Acogemos y acompañamos a niñas y mujeres con discapacidad moderada y profunda en situación de vulnerabilidad.</p>
           <div class="acciones">
             <a class="boton" href="#participa">Quiero ayudar<span class="flecha-enlace" aria-hidden="true"></span></a>
             <a class="portada__enlace" href="#labor">Conoce nuestra labor</a>
           </div>
-          <a class="portada__enlace" href="#historia">Descubre nuestra historia<span class="flecha-enlace" aria-hidden="true"></span></a>
         </div>
         <figure class="portada__foto">
           <picture>
             <source media="(max-width: 36rem)" srcset="imagenes/hero-care-movil.jpg">
-            <img src="imagenes/hero-care.jpg" alt="" width="1024" height="1024" fetchpriority="high">
+            <img src="imagenes/hero-care.jpg" alt="Cuatro mujeres comparten una conversación en una sala iluminada por el sol." width="1024" height="1024" fetchpriority="high">
           </picture>
+          <svg class="hilo" viewBox="0 0 540 180" fill="none" aria-hidden="true">
+            <path id="trazo-corazon" pathLength="1" d="M2 154C55 160 137 132 154 88C166 55 129 42 113 78C102 33 53 58 81 95C121 147 198 136 258 105C362 49 417 18 538 8"/>
+          </svg>
           <figcaption class="portada__credito">Imagen ilustrativa</figcaption>
         </figure>
+        <a class="descubrir" href="#historia">
+          <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/><path d="M20 12V28M13 21L20 28L27 21"/></svg>
+          Descubre nuestra historia
+        </a>
       </section>
 
       <section id="mision" class="seccion mision" tabindex="-1">
@@ -67,18 +88,27 @@
       <section id="historia" class="seccion historia" tabindex="-1">
         <div class="contenedor columnas">
           <div class="prosa historia__relato">
-            <h2>Historia e hitos</h2>
-            <p>De la fundación en Loja a la sede de Carigán, estos hitos cuentan cómo fue creciendo el Hogar.</p>
+            <h2>Historia <em>e hitos</em></h2>
+            <p>La historia del Hogar, desde su fundación en Loja hasta la sede de Carigán.</p>
             <nav class="saltos" aria-label="Décadas de la historia">
               <a href="#hito-2002">Años 2000</a>
               <a href="#hito-2013">Años 2010</a>
               <a href="#hito-2022">Años 2020</a>
             </nav>
+            <figure class="historia__foto">
+              <div class="marco">
+                <img src="imagenes/facility.jpg" alt="Entrada de un edificio con jardín y rampa de acceso." width="1024" height="1024" loading="lazy" decoding="async">
+              </div>
+              <svg class="hilo" viewBox="0 0 540 180" aria-hidden="true">
+                <use href="#trazo-corazon"/>
+              </svg>
+              <figcaption>Imagen ilustrativa</figcaption>
+            </figure>
           </div>
           <ol class="cronologia" role="list">
             <li id="hito-2002" tabindex="-1">
               <article>
-                <time class="cronologia__fecha" datetime="2002-06-17">17 de junio de 2002</time>
+                <time class="cronologia__fecha" datetime="2002-06-17"><span>17 de junio</span> 2002</time>
                 <h3>Fundación del Hogar San Camilo</h3>
                 <p>El Hogar San Camilo de Lellis se funda en Loja para acoger y cuidar a niñas y mujeres que necesitan apoyo.</p>
                 <p class="fuentes"><a href="https://dspace.utpl.edu.ec/bitstream/123456789/15007/1/Mart%C3%ADiez%20Villa%20Rogelio%20Wladimir.pdf">Trabajo de titulación de la UTPL</a> · <a href="https://servidoras.info/annuntiavit-383/">Boletín de las Servidoras</a></p>
@@ -92,29 +122,36 @@
                 <p class="fuentes"><a href="https://dspace.utpl.edu.ec/bitstream/123456789/15007/1/Mart%C3%ADiez%20Villa%20Rogelio%20Wladimir.pdf">Trabajo de titulación de la UTPL</a></p>
               </article>
             </li>
-            <li>
+            <li id="hito-2014" tabindex="-1">
               <article>
                 <time class="cronologia__fecha" datetime="2014">2014</time>
-                <h3>Cooperación para construir en Carigán</h3>
-                <p>La Diócesis de Loja firma un acuerdo de cooperación con Jugend Eine Welt para apoyar la construcción de la sede.</p>
-                <p class="fuentes"><a href="https://diocesisdeloja.org/hogar-san-camilo/">Diócesis de Loja</a></p>
+                <h3>Primera piedra y cooperación en Carigán</h3>
+                <p>En abril se bendice la primera piedra de la nueva sede, en la vía a Cuenca. Ese año, la Diócesis de Loja firma un acuerdo de cooperación con Jugend Eine Welt para apoyar la construcción.</p>
+                <p class="fuentes"><a href="https://srradio.com.ec/hogar-san-camilo-tendra-nueva-casa/">SR Radio</a> · <a href="https://diocesisdeloja.org/hogar-san-camilo/">Diócesis de Loja</a></p>
               </article>
             </li>
-            <li id="hito-2019" tabindex="-1">
+            <li id="hito-2017" tabindex="-1">
               <article>
-                <time class="cronologia__fecha" datetime="2019-06">Junio de 2019</time>
-                <h3>La sede de Carigán ya estaba en funcionamiento</h3>
-                <p>Un reportaje del 20 de junio documenta la atención en Carigán.</p>
-                <p class="pendiente">Fecha exacta de inauguración por confirmar.</p>
-                <p class="fuentes"><a href="https://www.lahora.com.ec/loja/Los-aportes-permiten-al-Hogar-San-Camilo-de-Lellis-seguir-con-su-labor-20190620-0227.html">Reportaje de La Hora</a></p>
+                <time class="cronologia__fecha" datetime="2017">2017</time>
+                <h3>El Hogar estrena casa propia</h3>
+                <p>La comunidad inaugura la nueva casa en el barrio Carigán, después de años en un local arrendado en La Argelia.</p>
+                <p class="fuentes"><a href="https://institutodelverboencarnado.org/si-dios-no-construye-la-casa-en-vano-se-cansan-los-albaniles/">Crónica del Instituto del Verbo Encarnado</a> · <a href="https://srradio.com.ec/hogar-san-camilo-tendra-nueva-casa/">SR Radio</a></p>
               </article>
             </li>
             <li id="hito-2022" tabindex="-1">
               <article>
-                <time class="cronologia__fecha" datetime="2022-06-17">17 de junio de 2022</time>
+                <time class="cronologia__fecha" datetime="2022-06-17"><span>17 de junio</span> 2022</time>
                 <h3>Veinte años del Hogar</h3>
                 <p>Las hermanas registran el vigésimo aniversario de la fundación en su boletín.</p>
                 <p class="fuentes"><a href="https://servidoras.info/annuntiavit-383/">Boletín de las Servidoras</a></p>
+              </article>
+            </li>
+            <li id="hito-2026" tabindex="-1">
+              <article>
+                <time class="cronologia__fecha" datetime="2026-09-29"><span>29 de septiembre</span> 2026</time>
+                <h3>Cédulas para las residentes</h3>
+                <p>Una brigada móvil del Registro Civil visita el Hogar para que 20 niñas residentes obtengan su cédula sin tener que trasladarse.</p>
+                <p class="fuentes"><a href="https://www.registrocivil.gob.ec/loja-las-ninas-de-la-casa-hogar-san-camilo-de-lellis-obtuvieron-su-cedula-gracias-a-las-brigadas-moviles-del-registro-civil">Registro Civil del Ecuador</a></p>
               </article>
             </li>
           </ol>
@@ -125,28 +162,28 @@
         <div class="contenedor">
           <header class="encabezado">
             <h2>Nuestra labor</h2>
-            <p>Las fotografías son ilustrativas y están pendientes de validación institucional.</p>
+            <p>El cuidado diario reúne salud, alimentación, compañía y un lugar donde vivir. Las fotografías son ilustrativas.</p>
           </header>
           <div class="rejilla rejilla--tres">
             <article class="tarjeta">
-              <img src="imagenes/medical-care.jpg" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+              <img src="imagenes/therapy.jpg" alt="" width="1024" height="1024" loading="lazy" decoding="async">
               <div class="tarjeta__contenido">
                 <h3>Atención médica</h3>
-                <p>Acompañamiento para el cuidado de la salud.</p>
+                <p>Medicación según la discapacidad de cada residente, con masajes y terapias de motricidad.</p>
               </div>
             </article>
             <article class="tarjeta">
               <img src="imagenes/nutrition.jpg" alt="" width="1024" height="1024" loading="lazy" decoding="async">
               <div class="tarjeta__contenido">
                 <h3>Alimentación</h3>
-                <p>Apoyo en la alimentación según las necesidades de cada residente.</p>
+                <p>Comidas compartidas y apoyo según las necesidades de cada residente.</p>
               </div>
             </article>
             <article class="tarjeta">
               <img src="imagenes/emotional-support.jpg" alt="" width="1024" height="1024" loading="lazy" decoding="async">
               <div class="tarjeta__contenido">
                 <h3>Acompañamiento emocional</h3>
-                <p>Escucha y cercanía en la vida cotidiana.</p>
+                <p>Escucha y cercanía de las hermanas en la vida cotidiana.</p>
               </div>
             </article>
             <article class="tarjeta">
@@ -161,11 +198,11 @@
               <img src="imagenes/facility.jpg" alt="" width="1024" height="1024" loading="lazy" decoding="async">
               <div class="tarjeta__contenido">
                 <h3>Hogar permanente</h3>
-                <p>Un espacio de acogida, convivencia y cuidado.</p>
+                <p>Una casa en Carigán para vivir, convivir y recibir cuidado.</p>
               </div>
             </article>
             <article class="tarjeta">
-              <img src="imagenes/therapy.jpg" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+              <img src="imagenes/hero-care.jpg" alt="" width="1024" height="1024" loading="lazy" decoding="async">
               <div class="tarjeta__contenido">
                 <h3>Inclusión y cuidado</h3>
                 <p>Acompañamiento que reconoce la dignidad de cada persona.</p>
@@ -176,52 +213,77 @@
             <h3 id="titulo-aprendizaje">Aprendizaje y autonomía</h3>
             <div class="prosa">
               <p>Las actividades cotidianas ofrecen ocasiones para practicar habilidades, compartir con otras residentes y participar según las posibilidades de cada persona.</p>
-              <p class="pendiente">Programas educativos adaptados por confirmar.</p>
+              <p>La casa de Carigán cuenta con aulas y una sala de juegos para estos momentos.</p>
+              <p class="fuentes"><a href="https://institutodelverboencarnado.org/si-dios-no-construye-la-casa-en-vano-se-cansan-los-albaniles/">Crónica de la inauguración</a> · <a href="https://es.slideshare.net/ivecuador/power-point-hogar-san-camilo-de-lellis">Presentación del Hogar</a></p>
             </div>
           </section>
         </div>
       </section>
 
-      <section id="historias" class="seccion seccion--suave" tabindex="-1">
+      <section id="casa" class="seccion seccion--suave" tabindex="-1">
         <div class="contenedor">
-          <div class="columnas historia-diaria">
-            <div>
-              <header class="encabezado">
-                <h2>Historias del día a día</h2>
-              </header>
-              <p>Una comida compartida, una actividad nueva o una conversación tranquila forman parte del cuidado diario del Hogar. En esos momentos se construyen vínculos y se acompaña a cada residente en su desarrollo.</p>
-              <p class="fuentes">Las imágenes son ilustrativas. Las fotografías oficiales y los testimonios están pendientes de validación.</p>
-              <a class="enlace" href="#galeria">Ver galería</a>
-            </div>
-            <div class="apilado">
-              <figure>
-                <img src="imagenes/activities.jpg" alt="Un grupo de mujeres pinta en una mesa." width="1024" height="1024" loading="lazy" decoding="async">
-                <figcaption>Actividades compartidas</figcaption>
-              </figure>
-              <figure>
-                <img src="imagenes/nutrition.jpg" alt="Una persona sirve comida en una mesa compartida." width="1024" height="1024" loading="lazy" decoding="async">
-                <figcaption>Acompañamiento en las comidas</figcaption>
-              </figure>
-              <figure>
-                <img src="imagenes/emotional-support.jpg" alt="Dos mujeres conversan y se toman de las manos." width="1024" height="1024" loading="lazy" decoding="async">
-                <figcaption>Escucha y compañía</figcaption>
-              </figure>
-            </div>
+          <header class="encabezado">
+            <h2>La casa <em>de Carigán</em></h2>
+            <p>Tres plantas, inauguradas en 2017, donde transcurre la vida del Hogar.</p>
+          </header>
+          <div class="rejilla rejilla--tres fichas-texto">
+            <article class="tarjeta tarjeta__contenido">
+              <h3>Primera planta</h3>
+              <p>La imagen de San Camilo recibe a quien llega. Aquí están la secretaría, las aulas, el comedor y la cocina.</p>
+            </article>
+            <article class="tarjeta tarjeta__contenido">
+              <h3>Segunda planta</h3>
+              <p>Las habitaciones de las residentes y la sala de juegos.</p>
+            </article>
+            <article class="tarjeta tarjeta__contenido">
+              <h3>Tercera planta</h3>
+              <p>La capilla, lugar de oración de la comunidad.</p>
+            </article>
           </div>
+          <p class="fuentes"><a href="https://institutodelverboencarnado.org/si-dios-no-construye-la-casa-en-vano-se-cansan-los-albaniles/">Crónica del Instituto del Verbo Encarnado, octubre de 2017</a></p>
+        </div>
+      </section>
+
+      <section id="historias" class="seccion" tabindex="-1">
+        <div class="contenedor historia-diaria">
+          <div class="historia-diaria__texto">
+            <h2>Historias del <em>día a día</em></h2>
+            <p>Una comida compartida, una actividad nueva o una conversación tranquila forman parte del cuidado diario del Hogar. En esos momentos, cada residente participa a su ritmo.</p>
+            <p class="nota">Las imágenes son ilustrativas y no muestran a residentes del Hogar.</p>
+            <a class="enlace" href="#galeria">Ver galería<span class="flecha-enlace" aria-hidden="true"></span></a>
+          </div>
+          <figure class="historia-diaria__principal">
+            <div class="marco">
+              <img src="imagenes/activities.jpg" alt="Un grupo de mujeres pinta en una mesa." width="1024" height="1024" loading="lazy" decoding="async">
+            </div>
+            <figcaption>Actividades compartidas</figcaption>
+          </figure>
+          <figure>
+            <div class="marco">
+              <img src="imagenes/nutrition.jpg" alt="Una persona sirve comida en una mesa compartida." width="1024" height="1024" loading="lazy" decoding="async">
+            </div>
+            <figcaption>Acompañamiento en las comidas</figcaption>
+          </figure>
+          <figure>
+            <div class="marco">
+              <img src="imagenes/emotional-support.jpg" alt="Dos mujeres conversan y se toman de las manos." width="1024" height="1024" loading="lazy" decoding="async">
+            </div>
+            <figcaption>Escucha y compañía</figcaption>
+          </figure>
         </div>
       </section>
 
       <section id="impacto" class="seccion seccion--azul" tabindex="-1">
         <div class="contenedor">
           <header class="encabezado">
-            <h2>Nuestro impacto en la comunidad</h2>
-            <p>Datos históricos sobre la acogida en Loja.</p>
+            <h2>Nuestro impacto <em>en la comunidad</em></h2>
+            <p>Datos publicados por instituciones y medios, con su fuente.</p>
           </header>
           <dl class="rejilla rejilla--cuatro indicadores">
-            <div class="indicador"><dt>Acogida en Carigán</dt><dd><strong>29</strong> mujeres acogidas en junio de 2019 <a href="https://www.lahora.com.ec/loja/Los-aportes-permiten-al-Hogar-San-Camilo-de-Lellis-seguir-con-su-labor-20190620-0227.html">La Hora</a></dd></div>
-            <div class="indicador"><dt>Fundación en Loja</dt><dd>Desde <strong>2002</strong> <a href="#hito-2002">Ver hito</a></dd></div>
-            <div class="indicador"><dt>Voluntarios activos</dt><dd>Por confirmar</dd></div>
-            <div class="indicador"><dt>Residentes actuales y total histórico</dt><dd>Por confirmar</dd></div>
+            <div class="indicador"><dt>Fundación</dt><dd><strong>2002</strong> inicio de la acogida en Loja <a href="#hito-2002">Ver hito</a></dd></div>
+            <div class="indicador"><dt>Niñas residentes</dt><dd><strong>20</strong> según el Registro Civil, septiembre de 2026 <a href="https://www.registrocivil.gob.ec/loja-las-ninas-de-la-casa-hogar-san-camilo-de-lellis-obtuvieron-su-cedula-gracias-a-las-brigadas-moviles-del-registro-civil">Ver fuente</a></dd></div>
+            <div class="indicador"><dt>Casa propia</dt><dd><strong>2017</strong> inauguración en Carigán <a href="#hito-2017">Ver hito</a></dd></div>
+            <div class="indicador"><dt>Cooperación internacional</dt><dd><strong>600 mil</strong> dólares, aproximadamente, donados por Jugend Eine Welt para la casa <a href="https://diocesisdeloja.org/hogar-san-camilo/">Ver fuente</a></dd></div>
           </dl>
         </div>
       </section>
@@ -234,19 +296,31 @@
           <div class="rejilla rejilla--tres">
             <article class="tarjeta tarjeta__contenido">
               <h3>Donaciones</h3>
-              <p>Contribuye al sostenimiento del Hogar y a las necesidades de sus residentes.</p>
+              <p>El Hogar se ha sostenido sobre todo con donativos pequeños de personas particulares. Cada aporte cuenta.</p>
               <a class="enlace" href="#donar">Donar ahora<span class="flecha-enlace" aria-hidden="true"></span></a>
             </article>
             <article class="tarjeta tarjeta__contenido">
               <h3>Voluntariado</h3>
-              <p>Comparte tu tiempo y tus habilidades con la comunidad del Hogar.</p>
+              <p>Comparte tu tiempo y tus habilidades. Escribe antes para coordinar el día y la actividad.</p>
               <a class="enlace" href="#contacto">Consultar sobre voluntariado<span class="flecha-enlace" aria-hidden="true"></span></a>
             </article>
             <article class="tarjeta tarjeta__contenido">
               <h3>Alianzas institucionales</h3>
-              <p>Impulsa una colaboración desde tu organización o institución.</p>
+              <p>Universidades, instituciones y organismos de cooperación ya han apoyado al Hogar. La tuya puede sumarse.</p>
               <a class="enlace" href="#contacto">Consultar sobre alianzas<span class="flecha-enlace" aria-hidden="true"></span></a>
             </article>
+          </div>
+          <div class="columnas necesidades">
+            <h3>Qué puedes donar en especie</h3>
+            <div class="prosa">
+              <ul>
+                <li>Alimentos</li>
+                <li>Pañales</li>
+                <li>Medicinas e insumos médicos</li>
+              </ul>
+              <p>Son necesidades que el Hogar ha dado a conocer en distintos momentos. Consulta qué hace falta ahora antes de llevar tu donación.</p>
+              <p class="fuentes"><a href="https://es.slideshare.net/ivecuador/power-point-hogar-san-camilo-de-lellis">Presentación del Hogar</a> · <a href="https://www.youtube.com/watch?v=YEYf0M1WahM">Pedido de medicinas e insumos</a></p>
+            </div>
           </div>
         </div>
       </section>
@@ -255,41 +329,47 @@
         <div class="contenedor">
           <header class="encabezado">
             <h2>Transparencia</h2>
+            <p>Lo que hoy se puede consultar sobre el Hogar y lo que falta publicar.</p>
           </header>
           <div class="rejilla rejilla--tres">
             <article class="tarjeta">
-
               <div class="tarjeta__contenido">
-                <h3>Gestión responsable</h3>
-                <p>Cuidar el uso de los recursos y aportes recibidos.</p>
+                <h3>Quién dirige el Hogar</h3>
+                <p>Las hermanas Servidoras del Señor y de la Virgen de Matará, congregación religiosa presente en Loja.</p>
+                <p class="fuentes"><a href="https://www.servidorasdelsenor.org/conventos/america-del-sur/ecuador/">Comunidades en Ecuador</a></p>
               </div>
             </article>
             <article class="tarjeta">
-
               <div class="tarjeta__contenido">
-                <h3>Impacto social</h3>
-                <p>Conocer el alcance de la labor y orientar sus mejoras.</p>
+                <h3>Costo previsto de la casa</h3>
+                <p>La Diócesis de Loja publicó un costo de construcción de 1 146 165 dólares para la sede de Carigán.</p>
+                <p class="fuentes"><a href="https://diocesisdeloja.org/hogar-san-camilo/">Diócesis de Loja</a></p>
               </div>
             </article>
             <article class="tarjeta">
-
               <div class="tarjeta__contenido">
-                <h3>Inclusión comunitaria</h3>
-                <p>Dar espacio a la participación de la comunidad.</p>
+                <h3>Quién apoyó la obra</h3>
+                <p>Jugend Eine Welt aportó cerca de 600 mil dólares. Estudiantes de Arquitectura de la UTPL prepararon el diseño.</p>
+                <p class="fuentes"><a href="https://diocesisdeloja.org/hogar-san-camilo/">Diócesis de Loja</a></p>
               </div>
             </article>
             <article class="tarjeta">
-
+              <div class="tarjeta__contenido">
+                <h3>Cómo se sostiene</h3>
+                <p>Principalmente con donativos pequeños de personas particulares y donaciones en especie.</p>
+                <p class="fuentes"><a href="https://es.slideshare.net/ivecuador/power-point-hogar-san-camilo-de-lellis">Presentación del Hogar</a></p>
+              </div>
+            </article>
+            <article class="tarjeta">
+              <div class="tarjeta__contenido">
+                <h3>Datos con fuente</h3>
+                <p>Cada fecha y cifra de esta página enlaza a la publicación de donde proviene.</p>
+              </div>
+            </article>
+            <article class="tarjeta">
               <div class="tarjeta__contenido">
                 <h3>Rendición de cuentas</h3>
-                <p>Compartir información sobre la gestión del Hogar.</p>
-              </div>
-            </article>
-            <article class="tarjeta">
-
-              <div class="tarjeta__contenido">
-                <h3>Trabajo humanitario</h3>
-                <p>Poner el bienestar y la dignidad de cada residente en el centro del cuidado.</p>
+                <p>Los informes sobre el uso de las donaciones aún no están disponibles. Este espacio queda reservado para ellos.</p>
               </div>
             </article>
           </div>
@@ -301,78 +381,28 @@
           <header class="encabezado">
             <h2>Aliados</h2>
           </header>
-          <section class="aliados__grupo" aria-labelledby="aliados-historica">
-            <h3 id="aliados-historica">Colaboraciones documentadas</h3>
-            <nav class="saltos aliados__controles aliados__controles--historica" aria-label="Ir a una colaboración">
-              <a href="#aliado-utpl">UTPL</a>
-              <a href="#aliado-diocesis">Diócesis</a>
-              <a href="#aliado-jugend">Jugend Eine Welt</a>
-              <a href="#aliado-municipio">Municipio</a>
-            </nav>
-          <ul class="aliados__lista aliados__lista--historica" role="list" aria-labelledby="aliados-historica">
-            <li id="aliado-utpl" tabindex="-1">
+          <ul class="rejilla rejilla--cuatro aliados__lista" role="list">
+            <li>
               <span class="aliados__marca" aria-hidden="true"><img src="imagenes/aliados/utpl.png" alt="" width="144" height="52" loading="lazy" decoding="async"></span>
-              <h4>Universidad Técnica Particular de Loja</h4>
-              <p>Maqueta del proyecto arquitectónico · 2013</p>
-              <p class="fuentes"><a href="https://dspace.utpl.edu.ec/bitstream/123456789/15007/1/Mart%C3%ADiez%20Villa%20Rogelio%20Wladimir.pdf">Trabajo de titulación de la UTPL</a></p>
+              Universidad Técnica Particular de Loja
+              <small>Diseño arquitectónico de la sede</small>
             </li>
-            <li id="aliado-diocesis" tabindex="-1">
+            <li>
               <span class="aliados__marca aliados__marca--oscura" aria-hidden="true"><img src="imagenes/aliados/diocesis.png" alt="" width="144" height="52" loading="lazy" decoding="async"></span>
-              <h4>Diócesis de Loja</h4>
-              <p>Acuerdo de cooperación para la sede de Carigán · 2014</p>
-              <p class="fuentes"><a href="https://diocesisdeloja.org/hogar-san-camilo/">Diócesis de Loja</a></p>
+              Diócesis de Loja
+              <small>Acuerdo para construir la sede</small>
             </li>
-            <li id="aliado-jugend" tabindex="-1">
+            <li>
               <span class="aliados__marca" aria-hidden="true"><img src="imagenes/aliados/jugend.png" alt="" width="144" height="52" loading="lazy" decoding="async"></span>
-              <h4>Jugend Eine Welt</h4>
-              <p>Apoyo a la construcción de la sede · 2014</p>
-              <p class="fuentes"><a href="https://diocesisdeloja.org/hogar-san-camilo/">Diócesis de Loja</a></p>
+              Jugend Eine Welt
+              <small>Financiamiento de la construcción</small>
             </li>
-            <li id="aliado-municipio" tabindex="-1">
+            <li>
               <span class="aliados__marca" aria-hidden="true"><img src="imagenes/aliados/municipio.png" alt="" width="144" height="52" loading="lazy" decoding="async"></span>
-              <h4>Municipio de Loja</h4>
-              <p>Entrega de kits alimenticios con el CASMUL · abril de 2020</p>
-              <p class="fuentes"><a href="https://loja.gob.ec/noticia/2020-04/municipio-de-loja-y-casmul-entregan-kits-alimenticios">Municipio de Loja</a></p>
+              Municipio de Loja
+              <small>Colaboración por confirmar</small>
             </li>
           </ul>
-          </section>
-          <section class="aliados__grupo" aria-labelledby="aliados-referencias">
-            <h3 id="aliados-referencias">Entidades de referencia del prototipo. Alianzas pendientes de confirmación</h3>
-            <nav class="saltos aliados__controles aliados__controles--referencias" aria-label="Ir a una entidad de referencia">
-              <a href="#aliado-prefectura">Prefectura</a>
-              <a href="#aliado-unl">UNL</a>
-              <a href="#aliado-cre">Cruz Roja</a>
-              <a href="#aliado-mies">MIES</a>
-              <a href="#aliado-fs">Fundación Solidaria</a>
-            </nav>
-          <ul class="aliados__lista aliados__lista--referencias" role="list" aria-labelledby="aliados-referencias">
-            <li id="aliado-prefectura" tabindex="-1">
-              <span class="aliados__marca" aria-hidden="true"><img src="imagenes/aliados/prefectura.png" alt="" width="144" height="52" loading="lazy" decoding="async"></span>
-              <h4>Prefectura de Loja</h4>
-              <p>El Municipio cita su coordinación en la entrega de 2020.</p>
-              <p class="fuentes"><a href="https://loja.gob.ec/noticia/2020-04/municipio-de-loja-y-casmul-entregan-kits-alimenticios">Municipio de Loja</a></p>
-            </li>
-            <li id="aliado-unl" tabindex="-1">
-              <span class="aliados__marca aliados__marca--oscura" aria-hidden="true"><img src="imagenes/aliados/unl.png" alt="" width="144" height="52" loading="lazy" decoding="async"></span>
-              <h4>Universidad Nacional de Loja</h4>
-            </li>
-            <li id="aliado-cre" tabindex="-1">
-              <span class="aliados__marca" aria-hidden="true">CRE</span>
-              <h4>Cruz Roja Ecuatoriana</h4>
-            </li>
-            <li id="aliado-mies" tabindex="-1">
-              <span class="aliados__marca" aria-hidden="true">MIES</span>
-              <h4>Ministerio de Inclusión Económica y Social</h4>
-              <p>Coordinación citada en 2020. Sus funciones pasaron al Ministerio de Trabajo y Desarrollo Humano.</p>
-              <p class="fuentes"><a href="https://loja.gob.ec/noticia/2020-04/municipio-de-loja-y-casmul-entregan-kits-alimenticios">Municipio de Loja</a> · <a href="https://www.desarrollohumano.gob.ec/wp-content/uploads/2026/09/16.1.-_sei_especialista_de_adquisiciones.pdf">Documento ministerial de 2026</a></p>
-            </li>
-            <li id="aliado-fs" tabindex="-1">
-              <span class="aliados__marca" aria-hidden="true">FS</span>
-              <h4>Fundación Solidaria</h4>
-              <p>Identidad pendiente de confirmar.</p>
-            </li>
-          </ul>
-          </section>
         </div>
       </section>
 
@@ -380,74 +410,154 @@
         <div class="contenedor">
           <header class="encabezado">
             <h2>Galería</h2>
-            <p>Imágenes ilustrativas del prototipo.</p>
+            <p>Imágenes ilustrativas. No muestran a residentes ni las instalaciones del Hogar.</p>
           </header>
-          <div class="rejilla rejilla--cuatro galeria">
+          <div class="rejilla rejilla--tres galeria">
             <figure class="galeria__foto">
-              <div class="galeria__marco">
+              <div class="marco">
                 <img src="imagenes/hero-care.jpg" alt="Cuatro mujeres conversan en una sala, una de ellas en silla de ruedas." width="1024" height="1024" loading="lazy" decoding="async">
               </div>
               <figcaption>Cuidado integral</figcaption>
             </figure>
             <figure class="galeria__foto">
-              <div class="galeria__marco">
-                <img src="imagenes/medical-care.jpg" alt="Un equipo de salud acompaña a un hombre en silla de ruedas." width="1024" height="1024" loading="lazy" decoding="async">
-              </div>
-              <figcaption>Atención médica</figcaption>
-            </figure>
-            <figure class="galeria__foto">
-              <div class="galeria__marco">
+              <div class="marco">
                 <img src="imagenes/nutrition.jpg" alt="Una persona sirve comida en una mesa compartida." width="1024" height="1024" loading="lazy" decoding="async">
               </div>
               <figcaption>Alimentación</figcaption>
             </figure>
             <figure class="galeria__foto">
-              <div class="galeria__marco">
+              <div class="marco">
                 <img src="imagenes/emotional-support.jpg" alt="Dos mujeres conversan al aire libre y se toman de las manos." width="1024" height="1024" loading="lazy" decoding="async">
               </div>
               <figcaption>Acompañamiento emocional</figcaption>
             </figure>
             <figure class="galeria__foto">
-              <div class="galeria__marco">
+              <div class="marco">
                 <img src="imagenes/activities.jpg" alt="Un grupo de mujeres pinta en una mesa de trabajo." width="1024" height="1024" loading="lazy" decoding="async">
               </div>
               <figcaption>Desarrollo personal</figcaption>
             </figure>
             <figure class="galeria__foto">
-              <div class="galeria__marco">
+              <div class="marco">
                 <img src="imagenes/facility.jpg" alt="Entrada de un edificio con jardín y rampa de acceso." width="1024" height="1024" loading="lazy" decoding="async">
               </div>
               <figcaption>Hogar permanente</figcaption>
             </figure>
             <figure class="galeria__foto">
-              <div class="galeria__marco">
+              <div class="marco">
                 <img src="imagenes/therapy.jpg" alt="Dos personas acompañan a una mujer en silla de ruedas en una sala de terapia." width="1024" height="1024" loading="lazy" decoding="async">
               </div>
-              <figcaption>Inclusión y cuidado</figcaption>
+              <figcaption>Terapia y cuidado</figcaption>
             </figure>
           </div>
         </div>
       </section>
 
-      <div class="seccion">
+      <section id="preguntas" class="seccion" tabindex="-1">
         <div class="contenedor columnas">
-          <section id="ubicacion" class="ubicacion" tabindex="-1">
-            <h2>Ubicación</h2>
-            <p>Barrio Carigán, al norte de Loja, en la avenida Panamericana. La numeración y el punto oficial para visitas quedan por confirmar. <a href="https://dspace.unl.edu.ec/jspui/bitstream/123456789/27145/1/GabrielaMercedes_MartinezLuzuriaga.pdf">Investigación de la UNL</a></p>
-            <a class="enlace" href="https://www.openstreetmap.org/#map=12/-3.993/-79.204">Ver mapa general de Loja</a>
-          </section>
-          <section id="contacto" tabindex="-1">
-            <h2>Contacto</h2>
-            <p class="contacto__intro">Canales para consultas sobre el Hogar, voluntariado y alianzas.</p>
-            <dl class="fichas">
-              <div><dt>Teléfono</dt><dd>Por confirmar</dd></div>
-              <div><dt>Correo publicado</dt><dd><a href="mailto:c.camilodelellis@servidoras.org">c.camilodelellis@servidoras.org</a></dd><dd>Vigencia por confirmar con el Hogar. <a href="https://hogarsanmartin.org/la-ciudad-de-la-caridad/">Directorio de la Ciudad de la Caridad</a></dd></div>
-              <div><dt>Horario de atención</dt><dd>Por confirmar</dd></div>
-            </dl>
-            <a class="enlace" href="#ubicacion">Consultar ubicación</a>
-          </section>
+          <h2>Preguntas <em>frecuentes</em></h2>
+          <div class="preguntas">
+            <details>
+              <summary>¿A quién acoge el Hogar?</summary>
+              <p>A niñas y mujeres con discapacidad moderada y profunda en situación de vulnerabilidad.</p>
+            </details>
+            <details>
+              <summary>¿Ya puedo donar desde esta página?</summary>
+              <p>Todavía no. Los pagos en línea están en preparación. Mientras tanto, escribe al Hogar por WhatsApp o correo para coordinar tu aporte.</p>
+            </details>
+            <details>
+              <summary>¿Puedo llevar alimentos, pañales o medicinas?</summary>
+              <p>Sí, pero consulta primero qué se necesita. En el caso de las medicinas, pregunta siempre cuáles reciben y en qué condiciones.</p>
+            </details>
+            <details>
+              <summary>¿Puedo visitar el Hogar o ser voluntario?</summary>
+              <p>Escribe antes para acordar la visita. Es la casa de las residentes, y coordinarla ayuda a cuidar su rutina y su privacidad.</p>
+            </details>
+            <details>
+              <summary>¿Dónde está?</summary>
+              <p>En el barrio Carigán, en la avenida Pablo Palacio, vía a Cuenca, en la ciudad de Loja.</p>
+            </details>
+          </div>
         </div>
-      </div>
+      </section>
+
+      <section id="ubicacion" class="seccion ubicacion" aria-labelledby="titulo-ubicacion" tabindex="-1">
+        <div class="contenedor">
+          <header class="encabezado">
+            <span class="ubicacion__etiqueta">Ubicación</span>
+            <h2 id="titulo-ubicacion">Trabajando desde Loja <br>para transformar vidas</h2>
+          </header>
+          <div class="ubicacion__interior">
+            <figure class="mapa">
+              <button class="mapa__abrir" type="button" commandfor="mapa-loja" command="show-modal" aria-label="Ampliar mapa de Loja, Ecuador" aria-haspopup="dialog">
+                <img src="imagenes/loja.webp" alt="Mapa general de Loja, Ecuador" width="1800" height="1050" loading="lazy" decoding="async">
+                <span class="mapa__ciudad">Loja, Ecuador</span>
+                <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>
+                </svg>
+              </button>
+              <figcaption>© OpenMapTiles · Datos de OpenStreetMap (ODbL) · openstreetmap.org/copyright</figcaption>
+            </figure>
+            <div id="contacto" tabindex="-1">
+              <p id="aviso-ejemplo">Datos publicados en la <a href="https://www.facebook.com/ssvmhogarsancamilo/">página de Facebook del Hogar</a>.</p>
+              <dl class="fichas" aria-label="Datos de contacto" aria-describedby="aviso-ejemplo">
+                <div>
+                  <dt>
+                    <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                      <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    Dirección
+                  </dt>
+                  <dd>Av. Pablo Palacio, vía a Cuenca (394-411)</dd>
+                  <dd>Barrio Carigán, Loja · <a href="https://www.google.com/maps/search/?api=1&amp;query=Hogar+San+Camilo+de+Lellis+Loja+Ecuador">Buscar en Google Maps</a></dd>
+                </div>
+                <div>
+                  <dt>
+                    <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M6 3H4a2 2 0 0 0-2 2c0 9 8 17 17 17a2 2 0 0 0 2-2v-3a2 2 0 0 0-1.5-2l-3-.8a2 2 0 0 0-2 .6L13 16.3a16 16 0 0 1-6-6l1.6-1.6a2 2 0 0 0 .5-2L8 4.3A2 2 0 0 0 6 3Z"/>
+                    </svg>
+                    Teléfono y WhatsApp
+                  </dt>
+                  <dd><a href="tel:+593991752401">+593 99 175 2401</a></dd>
+                  <dd><a href="https://wa.me/593991752401">Escribir por WhatsApp</a></dd>
+                </div>
+                <div>
+                  <dt>
+                    <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="2" y="4.5" width="20" height="15" rx="2"/>
+                      <path d="m3 6 9 7 9-7"/>
+                    </svg>
+                    Correo electrónico
+                  </dt>
+                  <dd><a href="mailto:c.camilodelellis@servidoras.org">c.camilodelellis@servidoras.org</a></dd>
+                </div>
+                <div>
+                  <dt>
+                    <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9.5"/>
+                      <path d="M12 6v6l4 2"/>
+                    </svg>
+                    Horario de atención
+                  </dt>
+                  <dd>Por confirmar</dd>
+                  <dd>Escribe antes de visitar el Hogar.</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+          <dialog class="mapa-ampliado" id="mapa-loja" aria-labelledby="titulo-mapa">
+            <form method="dialog">
+              <h3 id="titulo-mapa">Loja, Ecuador</h3>
+              <button class="boton" type="submit" autofocus>Cerrar</button>
+            </form>
+            <div class="mapa-ampliado__visor" tabindex="0" role="region" aria-label="Mapa de Loja">
+              <img src="imagenes/loja.webp" alt="Mapa general de Loja, entre el parque Jipiro y La Argelia." width="1800" height="1050" loading="lazy">
+            </div>
+            <p>© OpenMapTiles · Datos de OpenStreetMap (ODbL) · openstreetmap.org/copyright</p>
+          </dialog>
+        </div>
+      </section>
 
       <section id="donar" class="seccion seccion--azul" tabindex="-1">
         <div class="contenedor">
@@ -455,7 +565,7 @@
             <header class="encabezado">
               <h2>Donaciones</h2>
               <p>Cada aporte ayuda a sostener el cuidado diario en el Hogar.</p>
-              <p>Demostración de donaciones. Estamos trabajando en ello.</p>
+              <p>Los pagos en línea aún no están habilitados. Esta página no cobra ni guarda datos.</p>
             </header>
             <div class="panel-donar">
               <fieldset class="montos">
@@ -473,12 +583,22 @@
               </fieldset>
               <div class="acciones">
                 <button class="boton" type="button" commandfor="aviso-donacion" command="show-modal">Donar con tarjeta</button>
-                <button class="boton boton--secundario" type="button" commandfor="aviso-donacion" command="show-modal">Transferencia bancaria</button>
+                <button class="boton boton--secundario" type="button" commandfor="aviso-transferencia" command="show-modal">Transferencia bancaria</button>
               </div>
             </div>
           </div>
           <dialog class="aviso" id="aviso-donacion" aria-labelledby="titulo-aviso">
             <p id="titulo-aviso">Estamos trabajando en ello</p>
+            <form method="dialog">
+              <button class="boton" type="submit" autofocus>Cerrar</button>
+            </form>
+          </dialog>
+          <dialog class="aviso" id="aviso-transferencia" aria-labelledby="titulo-transferencia">
+            <p id="titulo-transferencia">Coordina tu transferencia con el Hogar</p>
+            <div class="aviso__detalle">
+              <p>La cuenta oficial se publicará cuando la Fundación la confirme. Pide los datos directamente al Hogar.</p>
+              <p><a href="https://wa.me/593991752401">WhatsApp +593 99 175 2401</a></p>
+            </div>
             <form method="dialog">
               <button class="boton" type="submit" autofocus>Cerrar</button>
             </form>
@@ -503,17 +623,18 @@
           </div>
         </section>
         <div class="pie__enlaces rejilla rejilla--tres">
-          <div><h3>Hogar San Camilo de Lellis</h3><p>Loja, Ecuador</p></div>
+          <div><h3>Hogar San Camilo de Lellis</h3><p>Av. Pablo Palacio, vía a Cuenca<br>Barrio Carigán, Loja, Ecuador</p><a href="https://www.facebook.com/ssvmhogarsancamilo/">Facebook del Hogar</a></div>
           <div>
             <h3>Enlaces rápidos</h3>
             <a href="#mision">Quiénes somos</a>
             <a href="#historia">Historia e hitos</a>
+            <a href="#casa">La casa de Carigán</a>
             <a href="#historias">Historias del día a día</a>
             <a href="#galeria">Galería</a>
             <a href="#participa">Cómo ayudar</a>
             <a href="#donar">Donar ahora</a>
           </div>
-          <div><h3>Ubicación y contacto</h3><a href="#contacto">Contacto</a><a href="#ubicacion">Ver ubicación</a></div>
+          <div><h3>Ubicación y contacto</h3><a href="#contacto">Contacto</a><a href="#ubicacion">Ver ubicación</a><a href="#preguntas">Preguntas frecuentes</a><a href="#transparencia">Transparencia</a></div>
         </div>
         <div class="pie__final"><small>Fundación Hogar San Camilo de Lellis</small><a href="#inicio">Volver al inicio</a></div>
       </div>

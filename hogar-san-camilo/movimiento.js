@@ -1,127 +1,164 @@
 const movimientoCompleto = matchMedia("(prefers-reduced-motion: no-preference)");
 
-function prepararEntradas() {
-  if (!("IntersectionObserver" in window)) return;
+function prepararMenu() {
+  const boton = document.querySelector(".menu");
+  const navegacion = document.getElementById(boton.getAttribute("aria-controls"));
+  const abierto = () => boton.getAttribute("aria-expanded") === "true";
+  const mostrar = (valor) => boton.setAttribute("aria-expanded", String(valor));
 
-  const entradas = new Map();
-  const tarjetas = [...document.querySelectorAll("#labor .tarjeta")];
-  tarjetas.forEach((tarjeta) => entradas.set(tarjeta, [tarjeta]));
-
-  const fotos = [...document.querySelectorAll(".mosaico img")];
-  for (let indice = 0; indice < fotos.length; indice += 2) {
-    entradas.set(fotos[indice], fotos.slice(indice, indice + 2));
-  }
-
-  const titulo = document.querySelector("#impacto h2");
-  if (titulo) {
-    entradas.set(titulo, [titulo, ...document.querySelectorAll("#impacto .indicador")]);
-  }
-
-  const rejilla = tarjetas[0]?.parentElement;
-  const observador = new IntersectionObserver((cambios) => {
-    for (const cambio of cambios) {
-      if (!cambio.isIntersecting) continue;
-
-      const elemento = cambio.target;
-      const grupo = entradas.get(elemento);
-      observador.unobserve(elemento);
-      entradas.delete(elemento);
-      if (!movimientoCompleto.matches) continue;
-
-      const indiceTarjeta = tarjetas.indexOf(elemento);
-      const columnas = indiceTarjeta < 0 ? 1 :
-        getComputedStyle(rejilla).gridTemplateColumns.split(" ").length;
-
-      grupo.forEach((miembro, indice) => {
-        const paso = indiceTarjeta < 0 ? indice : indiceTarjeta % columnas;
-        miembro.style.setProperty("--retraso", `calc(${paso} * var(--paso-entrada))`);
-        miembro.classList.add("entrada-activa");
-      });
+  boton.addEventListener("click", () => mostrar(!abierto()));
+  navegacion.addEventListener("click", () => mostrar(false));
+  boton.closest("header").addEventListener("keydown", (evento) => {
+    if (evento.key === "Escape" && abierto()) {
+      mostrar(false);
+      boton.focus();
     }
-  }, { rootMargin: "0px 0px -16px 0px" });
-
-  for (const elemento of entradas.keys()) observador.observe(elemento);
-
-  movimientoCompleto.addEventListener("change", () => {
-    if (movimientoCompleto.matches) return;
-    document.querySelectorAll(".entrada-activa").forEach((elemento) => {
-      elemento.classList.remove("entrada-activa");
-    });
   });
 }
 
-function prepararCronologia() {
-  const cronologia = document.querySelector(".cronologia");
-  const hitos = [...(cronologia?.children ?? [])].filter((elemento) => elemento.matches("li"));
-  if (!hitos.length) return;
+// El orden lo da la fila que pintó el navegador, incluso tras un cambio de ancho.
+function prepararEntradas() {
+  if (!("IntersectionObserver" in window)) return;
 
+  const observador = new IntersectionObserver((cambios) => {
+    let indicador = 0;
+    for (const { target, isIntersecting } of cambios) {
+      if (!isIntersecting) continue;
+      observador.unobserve(target);
+      if (!movimientoCompleto.matches) continue;
+
+      // Los indicadores comparten secuencia si entran juntos, incluso en columna.
+      let paso = 0;
+      if (target.classList.contains("indicador")) {
+        paso = indicador++;
+      } else {
+        let anterior = target.previousElementSibling;
+        while (anterior && anterior.offsetTop === target.offsetTop && paso < 3) {
+          paso++;
+          anterior = anterior.previousElementSibling;
+        }
+      }
+      target.style.setProperty("--paso", paso);
+      target.classList.add("entrada-activa");
+    }
+  }, { rootMargin: "0px 0px -22px" });
+
+  document.querySelectorAll(
+    ".historia__foto, #labor .tarjeta, .historia-diaria figure, #impacto h2, .indicador"
+  ).forEach((elemento) => observador.observe(elemento));
+
+  function cancelarEntradas() {
+    if (movimientoCompleto.matches) return;
+    document.querySelector(".portada").removeAttribute("data-enter");
+    document.querySelectorAll(".entrada-activa").forEach((elemento) => {
+      elemento.classList.remove("entrada-activa");
+    });
+  }
+
+  movimientoCompleto.addEventListener("change", cancelarEntradas);
+  cancelarEntradas();
+}
+
+function prepararCronologia() {
+  const lista = document.querySelector(".cronologia");
+  let hitos = [];
+  let centros = [];
+  let recorrido = 0;
   let cuadro = 0;
-  let avanceAnterior;
+  let anterior;
+
+  // Los centros se miden de nuevo solo si cambia la composición de la lista.
+  function medir() {
+    hitos = Array.from(lista.children);
+    const inicio = lista.getBoundingClientRect().top;
+    centros = hitos.map((hito) => {
+      const marca = parseFloat(getComputedStyle(hito, "::after").top);
+      return hito.getBoundingClientRect().top - inicio + marca;
+    });
+    recorrido = centros.length > 1 ? centros.at(-1) - centros[0] : 0;
+    lista.style.setProperty("--recorrido", recorrido + "px");
+    anterior = undefined;
+    dibujar();
+  }
 
   function dibujar() {
     cuadro = 0;
-    if (!movimientoCompleto.matches) {
-      cronologia.classList.remove("con-trazado");
+    if (!movimientoCompleto.matches || !hitos.length) {
+      lista.classList.remove("con-trazado");
       return;
     }
 
-    const { top, height } = cronologia.getBoundingClientRect();
-    if (!height) return;
-    const cursor = innerHeight * .72;
-    const avance = Math.max(0, Math.min(1, (cursor - top) / height));
-    if (avance === avanceAnterior && (avance === 0 || avance === 1) &&
-        cronologia.classList.contains("con-trazado")) return;
+    // Una misma coordenada controla la punta y el cruce de cada marcador.
+    const cursor = innerHeight * .6 - lista.getBoundingClientRect().top;
+    const distancia = cursor - centros[0];
+    const avance = recorrido ? Math.max(0, Math.min(1, distancia / recorrido)) : Number(distancia >= 0);
+    if (cursor === anterior) return;
 
-    // El umbral de cada marcador coincide con la punta del trazo.
-    const centro = parseFloat(getComputedStyle(hitos[0], "::before").top);
-    const alcanzados = hitos.map((hito) => hito.getBoundingClientRect().top + centro <= cursor);
-
-    avanceAnterior = avance;
-    cronologia.style.setProperty("--avance", avance);
-    cronologia.classList.add("con-trazado");
-    hitos.forEach((hito, indice) => hito.classList.toggle("hito-alcanzado", alcanzados[indice]));
+    lista.style.setProperty("--avance", avance);
+    lista.classList.add("con-trazado");
+    lista.classList.toggle("en-curso", avance > 0 && avance < 1);
+    hitos.forEach((hito, indice) => {
+      const alcanzado = cursor >= centros[indice];
+      if (anterior !== undefined && alcanzado === (anterior >= centros[indice])) return;
+      hito.classList.toggle("hito-alcanzado", alcanzado);
+      if (alcanzado && hito.querySelector("img")) hito.classList.add("entrada-activa");
+    });
+    anterior = cursor;
   }
 
   function solicitarDibujo() {
     if (!cuadro) cuadro = requestAnimationFrame(dibujar);
   }
 
-  function ajustarPreferencia() {
-    if (movimientoCompleto.matches) {
+  const visibilidad = new IntersectionObserver(([cambio]) => {
+    window.removeEventListener("scroll", solicitarDibujo);
+    if (cambio.isIntersecting && movimientoCompleto.matches) {
       window.addEventListener("scroll", solicitarDibujo, { passive: true });
-    } else {
-      window.removeEventListener("scroll", solicitarDibujo);
     }
     solicitarDibujo();
+  });
+  function ajustarPreferencia() {
+    visibilidad.disconnect();
+    window.removeEventListener("scroll", solicitarDibujo);
+    if (movimientoCompleto.matches) visibilidad.observe(lista);
+    medir();
   }
 
-  window.addEventListener("resize", solicitarDibujo);
-  window.addEventListener("pageshow", solicitarDibujo);
   if ("ResizeObserver" in window) {
-    const dimensiones = new ResizeObserver(solicitarDibujo);
-    dimensiones.observe(cronologia);
+    const dimensiones = new ResizeObserver(medir);
+    dimensiones.observe(lista);
     dimensiones.observe(document.body);
   }
+  new MutationObserver(medir).observe(lista, { childList: true });
+  window.addEventListener("resize", medir);
+  window.addEventListener("pageshow", medir);
   movimientoCompleto.addEventListener("change", ajustarPreferencia);
   ajustarPreferencia();
 }
 
-function completarDialogoNativo() {
-  if ("commandForElement" in HTMLButtonElement.prototype) return;
-
-  const aviso = document.querySelector("#aviso-donacion");
-  if (typeof aviso?.showModal !== "function") return;
+function completarDialogoNativo(aviso) {
+  if (typeof aviso.showModal !== "function") return;
 
   let origen;
-  for (const boton of document.querySelectorAll('[commandfor="aviso-donacion"]')) {
+  for (const boton of document.querySelectorAll(`[commandfor="${aviso.id}"]`)) {
     boton.addEventListener("click", () => {
       origen = boton;
-      aviso.showModal();
+      if (!("commandForElement" in boton)) aviso.showModal();
     });
   }
-  aviso.addEventListener("close", () => origen?.focus());
+  aviso.addEventListener("close", () => origen?.focus({ preventScroll: true }));
 }
 
-completarDialogoNativo();
+prepararMenu();
+document.querySelectorAll("dialog").forEach(completarDialogoNativo);
+
+// En pantallas pequeñas se puede recorrer el mapa ampliado en ambas direcciones.
+const mapa = document.querySelector("#mapa-loja");
+mapa.addEventListener("toggle", () => {
+  if (!mapa.open) return;
+  const visor = mapa.querySelector(".mapa-ampliado__visor");
+  visor.scrollLeft = (visor.scrollWidth - visor.clientWidth) / 2;
+  visor.scrollTop = (visor.scrollHeight - visor.clientHeight) / 2;
+});
 prepararEntradas();
-prepararCronologia();
+if ("IntersectionObserver" in window) prepararCronologia();
