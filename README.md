@@ -26,8 +26,6 @@ El proyecto usa desarrollo guiado por especificaciones (SDD) con [GitHub Spec Ki
 
 constitución → especificación → plan → tareas → implementación → revisión del equipo
 
-Spec Kit se incorporó el 25 de noviembre de 2026. Las especificaciones 002 a 007 documentan la landing que ya estaba construida. La 001 y las siguientes se escriben antes de programar. 
-
 ## Carpetas
 
 - `.specify/`: constitución, plantillas y scripts de Spec Kit
