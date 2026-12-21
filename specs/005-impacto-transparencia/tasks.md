@@ -23,8 +23,9 @@ description: "Tareas de Impacto, transparencia y aliados"
 **Independent Test**: Leer el aporte de cada aliado.
 
 - [x] T004 [US2] Mostrar a los aliados con su aporte en hogar-san-camilo/index.html (FR-004)
-- [x] T005 [US2] Adaptar indicadores y logotipos a celular en hogar-san-camilo/estilos.css (FR-004)
-- [ ] T006 [US2] Confirmar los aliados, en especial el Municipio de Loja en hogar-san-camilo/index.html (SC-002)
+- [x] T005 [US2] Adaptar indicadores y aliados a celular en hogar-san-camilo/estilos.css (FR-004)
+- [x] T007 [US2] Quitar los logotipos y el Municipio de Loja, y mostrar los aliados en texto con su fuente en hogar-san-camilo/index.html (FR-004)
+- [ ] T006 [US2] Confirmar con la Fundación cualquier aliado nuevo antes de agregarlo en hogar-san-camilo/index.html (SC-002)
 
 ## Dependencies & Execution Order
 

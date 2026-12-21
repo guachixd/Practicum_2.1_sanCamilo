@@ -25,8 +25,8 @@ description: "Tareas de Quiénes somos, labor y casa"
 - [x] T004 [US2] Describir las tres plantas con su fuente en hogar-san-camilo/index.html (FR-003)
 - [x] T005 [US2] Crear las historias del día a día y la galería con avisos en hogar-san-camilo/index.html (FR-004, FR-005, SC-001)
 - [x] T006 [US2] Animar una sola vez la entrada de tarjetas y fotos en hogar-san-camilo/movimiento.js (FR-002)
-- [ ] T007 [US2] Contrastar las tres plantas con la crónica original en hogar-san-camilo/index.html (FR-003)
-- [ ] T008 [US2] Reemplazar las imágenes por fotografías autorizadas en hogar-san-camilo/imagenes/ (SC-002)
+- [ ] T007 [US2] Buscar otra fuente para las tres plantas o confirmarlas con la Fundación, porque la crónica del IVE ya no abre, en hogar-san-camilo/index.html (FR-003)
+- [x] T008 [US2] Reemplazar las imágenes por fotografías reales en hogar-san-camilo/imagenes/oficiales/ (ver specs/008-fotos-oficiales/; la autorización sigue pendiente) (SC-002)
 
 ## Dependencies & Execution Order
 
