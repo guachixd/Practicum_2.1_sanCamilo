@@ -33,6 +33,8 @@ description: "Tareas de Portada, navegación y base accesible"
 - [x] T007 [US3] Detener las animaciones con movimiento reducido en hogar-san-camilo/movimiento.js (FR-005)
 - [x] T008 [US3] Comprobar anchos, enlaces, errores y recursos externos en hogar-san-camilo/index.html (FR-007, SC-001, SC-002)
 - [x] T009 [US3] Medir el contraste de los textos visibles en hogar-san-camilo/estilos.css (SC-003)
+- [x] T011 [US3] Abrir los enlaces externos en una pestaña nueva en hogar-san-camilo/index.html (FR-007)
+- [x] T012 [US3] Revisar los enlaces externos: quitar la crónica del IVE (error 500) y el video de YouTube (no disponible), y cambiar el PDF de la UTPL por su ficha del repositorio en hogar-san-camilo/index.html (FR-007)
 - [ ] T010 [US3] Recorrer la página completa con un lector de pantalla en hogar-san-camilo/index.html (FR-006)
 
 ## Dependencies & Execution Order

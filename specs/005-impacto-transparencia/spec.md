@@ -35,7 +35,7 @@ Como institución, quiero ver quién apoya al Hogar y cómo, para evaluar una co
 
 **Acceptance Scenarios**:
 
-1. **Given** que está en Aliados, **When** mira un logotipo, **Then** lee el nombre y el tipo de colaboración.
+1. **Given** que está en Aliados, **When** mira un aliado, **Then** lee el nombre, el tipo de colaboración y la fuente.
 2. **Given** que una colaboración no está comprobada, **When** lee su descripción, **Then** aparece como por confirmar.
 
 ---
@@ -43,7 +43,6 @@ Como institución, quiero ver quién apoya al Hogar y cómo, para evaluar una co
 ### Edge Cases
 
 - Si una cifra cambia, se actualiza junto con su fecha y su fuente.
-- Si un logotipo no carga, el nombre del aliado sigue visible.
 
 ## Requirements *(mandatory)*
 
@@ -52,7 +51,7 @@ Como institución, quiero ver quién apoya al Hogar y cómo, para evaluar una co
 - **FR-001**: Cada indicador DEBE mostrar cifra, significado y fuente.
 - **FR-002**: Transparencia DEBE explicar quién dirige, el costo previsto de la casa, los apoyos y el sostenimiento.
 - **FR-003**: La página DEBE declarar qué información falta publicar.
-- **FR-004**: Cada aliado DEBE mostrar nombre, logotipo y tipo de colaboración.
+- **FR-004**: Cada aliado DEBE mostrar nombre, tipo de colaboración y fuente. NO se usan logotipos sin autorización de la institución, y no se listan aliados sin colaboración confirmada.
 
 ## Success Criteria *(mandatory)*
 

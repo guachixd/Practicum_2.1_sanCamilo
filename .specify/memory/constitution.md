@@ -24,6 +24,15 @@ Ninguna función se programa sin una especificación validada. Cada requisito DE
 ### VI. Revisión humana obligatoria
 La IA propone y el equipo decide. Quien integra un cambio DEBE entenderlo y poder explicarlo. Cada pull request indica qué partes generó la IA.
 
+### VII. Imagen de menores y residentes
+- Ninguna imagen publicada DEBE permitir identificar a un menor de edad o a una residente, aunque exista autorización (Código de la Niñez y Adolescencia, art. 52; COIP, art. 180).
+- Si aparecen en segundo plano, sus rostros se pixelan con bloques gruesos o la foto se recorta. Un desenfoque suave no basta.
+- Si son protagonistas de la foto, o el contexto (silla de ruedas, ropa, lugar) las identifica, la foto se descarta.
+- No se publican fotos de duelos, funerales ni tumbas con nombres.
+- Las fotos se publican sin metadatos y sin nombres en el pie, el texto alternativo ni el archivo.
+- Cada foto oficial requiere autorización escrita de la Fundación, guardada fuera del repositorio.
+Razón: el Hogar acoge a personas en situación de vulnerabilidad y su dignidad está por encima de la difusión.
+
 ## Restricciones técnicas
 
 - La landing actual (`hogar-san-camilo/`) usa HTML, CSS y JavaScript sin dependencias.
@@ -42,4 +51,7 @@ La IA propone y el equipo decide. Quien integra un cambio DEBE entenderlo y pode
 
 Esta constitución prevalece sobre otras prácticas del proyecto. Un cambio requiere acuerdo del equipo, motivo escrito y nueva versión: mayor si se elimina o redefine un principio, menor si se agrega uno y parche si solo se aclara el texto. Cada plan y cada pull request verifica que se cumpla.
 
-**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE): pendiente de aprobación del equipo y la docente | **Last Amended**: 2026-12-14
+**Version**: 1.1.0 | **Ratified**: TODO(RATIFICATION_DATE): pendiente de aprobación del equipo y la docente | **Last Amended**: 2026-12-21
+
+<!-- 1.1.0 (2026-12-21): se agrega el principio VII sobre la imagen de menores y residentes, a raíz de la spec 008-fotos-oficiales. -->
+
