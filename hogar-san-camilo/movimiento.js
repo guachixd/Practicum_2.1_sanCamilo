@@ -149,6 +149,76 @@ function completarDialogoNativo(aviso) {
   aviso.addEventListener("close", () => origen?.focus({ preventScroll: true }));
 }
 
+// Visor de fotos con descripción (spec 009).
+function prepararVisor() {
+  const visor = document.querySelector("#visor");
+  if (!visor || typeof visor.showModal !== "function") return;
+
+  const foto = visor.querySelector(".visor__foto");
+  const titulo = visor.querySelector("#visor-titulo");
+  const descripcion = visor.querySelector(".visor__descripcion");
+  const posicion = visor.querySelector(".visor__posicion");
+  let grupo = [];
+  let actual = 0;
+  let origen = null;
+
+  function mostrar(indice) {
+    actual = (indice + grupo.length) % grupo.length;
+    const figura = grupo[actual];
+    const imagen = figura.querySelector("img");
+    foto.src = imagen.currentSrc || imagen.src;
+    foto.alt = imagen.alt;
+    titulo.textContent = figura.dataset.titulo;
+    descripcion.textContent = figura.dataset.descripcion;
+    posicion.textContent = `${actual + 1} de ${grupo.length}`;
+    foto.classList.remove("cambio");
+    void foto.offsetWidth;
+    foto.classList.add("cambio");
+  }
+
+  for (const seccion of document.querySelectorAll("section")) {
+    const figuras = [...seccion.querySelectorAll("figure[data-descripcion]")];
+    figuras.forEach((figura, indice) => {
+      const imagen = figura.querySelector("img");
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.className = "foto-abrir";
+      boton.setAttribute("aria-haspopup", "dialog");
+      boton.setAttribute("aria-label", `Ver en grande: ${figura.dataset.titulo}`);
+      imagen.replaceWith(boton);
+      boton.append(imagen);
+      boton.addEventListener("click", () => {
+        grupo = figuras;
+        origen = boton;
+        mostrar(indice);
+        visor.showModal();
+      });
+    });
+  }
+
+  visor.querySelectorAll("[data-paso]").forEach((boton) =>
+    boton.addEventListener("click", () => mostrar(actual + Number(boton.dataset.paso)))
+  );
+  visor.addEventListener("keydown", (evento) => {
+    if (evento.key === "ArrowRight") mostrar(actual + 1);
+    if (evento.key === "ArrowLeft") mostrar(actual - 1);
+  });
+  // Cerrar al tocar el fondo, fuera del cuadro.
+  visor.addEventListener("click", (evento) => {
+    if (evento.target === visor) visor.close();
+  });
+  // Deslizar en pantallas táctiles.
+  let inicioX = null;
+  foto.addEventListener("pointerdown", (evento) => { inicioX = evento.clientX; });
+  foto.addEventListener("pointerup", (evento) => {
+    if (inicioX === null) return;
+    const recorrido = evento.clientX - inicioX;
+    inicioX = null;
+    if (Math.abs(recorrido) > 40) mostrar(actual + (recorrido < 0 ? 1 : -1));
+  });
+  visor.addEventListener("close", () => origen?.focus({ preventScroll: true }));
+}
+
 prepararMenu();
 document.querySelectorAll("dialog").forEach(completarDialogoNativo);
 
@@ -161,4 +231,5 @@ mapa.addEventListener("toggle", () => {
   visor.scrollTop = (visor.scrollHeight - visor.clientHeight) / 2;
 });
 prepararEntradas();
+prepararVisor();
 if ("IntersectionObserver" in window) prepararCronologia();

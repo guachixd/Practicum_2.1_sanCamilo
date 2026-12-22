@@ -11,6 +11,14 @@
     <meta property="og:locale" content="es_EC">
     <meta property="og:title" content="Fundación Hogar San Camilo de Lellis | Loja, Ecuador">
     <meta property="og:description" content="Conoce el origen, la misión y la labor del Hogar, y cómo puedes ayudar.">
+    <meta property="og:url" content="https://sancamilodelelisv1.netlify.app/">
+    <meta property="og:site_name" content="Hogar San Camilo de Lellis">
+    <meta property="og:image" content="https://sancamilodelelisv1.netlify.app/imagenes/og-preview.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Fachada del Hogar San Camilo de Lellis en Loja">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="imagenes/logo.jpg">
     <title>Fundación Hogar San Camilo de Lellis | Loja, Ecuador</title>
     <link rel="stylesheet" href="estilos.css">
@@ -251,19 +259,19 @@
             <p class="nota">Fotos oficiales del Hogar. Por respeto, no mostramos el rostro de las residentes.</p>
             <a class="enlace" href="#galeria">Ver galería<span class="flecha-enlace" aria-hidden="true"></span></a>
           </div>
-          <figure class="historia-diaria__principal">
+          <figure class="historia-diaria__principal" data-titulo="Feria solidaria" data-descripcion="Voluntarios, hermanas y amigos del Hogar atienden un puesto de comida en una feria. Juntos preparan, sirven y comparten con quienes se acercan a colaborar.">
             <div class="marco">
               <img src="imagenes/oficiales/feria-solidaria.webp" alt="Voluntarios sonríen junto a un puesto de comida en una feria solidaria del Hogar." width="1200" height="1600" loading="lazy" decoding="async" style="object-position: 50% 42%">
             </div>
             <figcaption>Feria solidaria</figcaption>
           </figure>
-          <figure>
+          <figure data-titulo="Voluntarias en la cocina" data-descripcion="Voluntarias con el delantal del Hogar preparan comida en grandes ollas. Su tiempo y su trabajo sostienen muchas de las actividades del Hogar.">
             <div class="marco">
               <img src="imagenes/oficiales/voluntarias-cocina.webp" alt="Dos voluntarias con delantal azul preparan comida en ollas grandes." width="1200" height="1600" loading="lazy" decoding="async" style="object-position: 50% 42%">
             </div>
             <figcaption>Voluntarias en la cocina</figcaption>
           </figure>
-          <figure>
+          <figure data-titulo="Visitas y compañía" data-descripcion="Hermanas del Hogar comparten un momento con amigas y colaboradoras. La compañía y la cercanía también son parte del cuidado.">
             <div class="marco">
               <img src="imagenes/oficiales/hermanas-visita.webp" alt="Hermanas del Hogar y amigas sentadas juntas junto a un jardín." width="1600" height="1200" loading="lazy" decoding="async" style="object-position: 50% 45%">
             </div>
@@ -405,43 +413,58 @@
             <p>Fotos oficiales del Hogar. Por respeto, no mostramos el rostro de las residentes.</p>
           </header>
           <div class="rejilla rejilla--tres galeria">
-            <figure class="galeria__foto">
+            <figure class="galeria__foto" data-titulo="Hermanas y voluntarias" data-descripcion="Las hermanas Servidoras del Señor y de la Virgen de Matará, que dirigen el Hogar, reunidas al aire libre con voluntarias.">
               <div class="marco">
                 <img src="imagenes/oficiales/hermanas-voluntarias.webp" alt="Grupo de hermanas y voluntarias del Hogar al aire libre." width="720" height="1600" loading="lazy" decoding="async" style="object-position: 50% 28%">
               </div>
               <figcaption>Hermanas y voluntarias</figcaption>
             </figure>
-            <figure class="galeria__foto">
+            <figure class="galeria__foto" data-titulo="Cocina solidaria" data-descripcion="Voluntarias con el delantal del Hogar preparan comida en grandes ollas para compartir en una actividad solidaria.">
               <div class="marco">
                 <img src="imagenes/oficiales/voluntarias-cocina.webp" alt="Dos voluntarias con delantal azul preparan comida en ollas grandes." width="1200" height="1600" loading="lazy" decoding="async" style="object-position: 50% 42%">
               </div>
               <figcaption>Cocina solidaria</figcaption>
             </figure>
-            <figure class="galeria__foto">
+            <figure class="galeria__foto" data-titulo="Bazar de ropa donada" data-descripcion="Hermanas y voluntarias organizan ropa en un bazar. Las donaciones en especie también ayudan al Hogar.">
               <div class="marco">
                 <img src="imagenes/oficiales/bazar-solidario.webp" alt="Una hermana y voluntarias ordenan ropa donada en un bazar." width="1200" height="1600" loading="lazy" decoding="async" style="object-position: 50% 62%">
               </div>
               <figcaption>Bazar de ropa donada</figcaption>
             </figure>
-            <figure class="galeria__foto">
+            <figure class="galeria__foto" data-titulo="Feria solidaria" data-descripcion="Voluntarios, hermanas y amigos del Hogar atienden un puesto de comida en una feria. Juntos preparan, sirven y comparten con quienes se acercan a colaborar.">
               <div class="marco">
                 <img src="imagenes/oficiales/feria-solidaria.webp" alt="Voluntarios sonríen junto a un puesto de comida en una feria solidaria." width="1200" height="1600" loading="lazy" decoding="async" style="object-position: 50% 42%">
               </div>
               <figcaption>Feria solidaria</figcaption>
             </figure>
-            <figure class="galeria__foto">
+            <figure class="galeria__foto" data-titulo="Evento con voluntarias" data-descripcion="Una hermana del Hogar habla ante el público junto a un grupo de voluntarias, en un evento decorado con globos celestes y blancos.">
               <div class="marco">
                 <img src="imagenes/oficiales/voluntarias-evento.webp" alt="Voluntarias con chalecos azules en el escenario de un evento del Hogar." width="1600" height="1200" loading="lazy" decoding="async" style="object-position: 50% 38%">
               </div>
               <figcaption>Evento con voluntarias</figcaption>
             </figure>
-            <figure class="galeria__foto">
+            <figure class="galeria__foto" data-titulo="Hermanas y amigas del Hogar" data-descripcion="Hermanas del Hogar comparten un momento con amigas y colaboradoras. La compañía y la cercanía también son parte del cuidado.">
               <div class="marco">
                 <img src="imagenes/oficiales/hermanas-visita.webp" alt="Hermanas del Hogar y amigas sentadas junto a un jardín." width="1600" height="1200" loading="lazy" decoding="async" style="object-position: 50% 45%">
               </div>
               <figcaption>Hermanas y amigas del Hogar</figcaption>
             </figure>
           </div>
+          <dialog class="visor" id="visor" aria-labelledby="visor-titulo">
+            <figure class="visor__figura">
+              <img class="visor__foto" alt="">
+              <figcaption class="visor__texto">
+                <p class="visor__posicion" aria-live="polite"></p>
+                <h3 id="visor-titulo"></h3>
+                <p class="visor__descripcion"></p>
+              </figcaption>
+            </figure>
+            <div class="visor__controles">
+              <button class="visor__paso" type="button" data-paso="-1" aria-label="Foto anterior"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg></button>
+              <button class="visor__paso" type="button" data-paso="1" aria-label="Foto siguiente"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button>
+              <form method="dialog"><button class="boton" type="submit">Cerrar</button></form>
+            </div>
+          </dialog>
         </div>
       </section>
 
